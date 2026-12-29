@@ -1,8 +1,8 @@
 # `-fbounds-safety`
 
 :::{warning}
-Upstreaming of `-fbounds-safety` is still in progress, and the feature is not
-yet available for users.
+Upstreaming of `-fbounds-safety` is still in progress, and the flag is not yet available for users.
+A subset of annotations are already available, see [Upstream Status](#bounds-safety-upstream-status)
 :::
 
 `-fbounds-safety` is a C extension to enforce bounds safety to prevent
@@ -35,7 +35,7 @@ fork.
 `__counted_by`, `__sized_by` and their `_or_null` variants are available on
 struct fields, with limits: the count must be a single identifier, and the
 annotations are handled as declaration attributes rather than type attributes.
-They are used by `-fsanitize=array-bounds` and `_FORTIFY_SOURCE=3`. Work is in
+They are used by `-fsanitize=array-bounds,address` and `_FORTIFY_SOURCE=3`. Work is in
 progress to handle them as type attributes, with late parsing, and to support
 them on function parameters. The remaining annotations (`__single`,
 `__ended_by`, `__null_terminated`, `__unsafe_indexable`) and complex count
